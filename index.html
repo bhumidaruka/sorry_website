@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+
+    <title>Sorry :(</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Fredoka", sans-serif;
+            background: radial-gradient(1200px 600px at 10% -10%, #e8f7ff 0%, #ffffff 45%, #fff3f7 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            overflow: hidden;
+            color: #2f3a45;
+        }
+
+        #bgVideo {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            filter: saturate(0.9) brightness(0.9);
+        }
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            filter: blur(20px);
+            opacity: 0.5;
+            z-index: 1;
+        }
+
+        body::before {
+            background: #c7f0ff;
+            top: -60px;
+            left: -40px;
+        }
+
+        body::after {
+            background: #ffd6e4;
+            bottom: -70px;
+            right: -40px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 420px;
+            background: rgba(255, 255, 255, 0.75);
+            border: 1px solid rgba(94, 150, 189, 0.2);
+            border-radius: 28px;
+            padding: 28px 22px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+            backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 2;
+            animation: cardIn 0.7s ease both;
+        }
+
+        h2 {
+            font-size: 30px;
+            color: #4eaad6;
+            margin: 8px 0 16px;
+            letter-spacing: 1px;
+            text-shadow: 0 6px 12px rgba(78, 170, 214, 0.2);
+        }
+
+        img {
+            width: 160px;
+            animation: floaty 3.5s ease-in-out infinite;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 22px;
+            font-size: 18px;
+            background: linear-gradient(135deg, #5fb7e0, #6bd0ff);
+            color: white;
+            box-shadow: 0 10px 0 #4a96bd, 0 18px 24px rgba(0, 0, 0, 0.12);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        button.secondary {
+            background: linear-gradient(135deg, #ffe0ec, #ffd0e2);
+            color: #7a3b57;
+            box-shadow: 0 10px 0 #e2b3c7, 0 18px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(3px);
+            box-shadow: 0 5px 0 #4a96bd, 0 10px 18px rgba(0, 0, 0, 0.12);
+        }
+
+        button.secondary:active {
+            box-shadow: 0 5px 0 #e2b3c7, 0 10px 18px rgba(0, 0, 0, 0.12);
+        }
+
+        .popup {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%) translateY(120px);
+            background: #fff2f7;
+            color: #8a4765;
+            padding: 14px 24px;
+            border-radius: 40px;
+            font-size: 15px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            transition: 0.4s;
+            z-index: 2;
+        }
+
+        .popup.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+            animation: popUp 0.35s ease;
+        }
+
+        .audioPrompt {
+            margin: 14px auto 0;
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.85);
+            color: #4eaad6;
+            border: 1px solid rgba(94, 150, 189, 0.3);
+            border-radius: 999px;
+            padding: 8px 14px;
+            font-size: 14px;
+            box-shadow: 0 10px 18px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+            display: none;
+        }
+
+        .audioPrompt.show {
+            display: inline-block;
+            animation: popUp 0.35s ease;
+        }
+
+        .audioPrompt:hover {
+            transform: translateY(-1px);
+        }
+
+        @keyframes cardIn {
+            from { opacity: 0; transform: translateY(16px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes floaty {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes popUp {
+            0% { transform: translateX(-50%) translateY(16px) scale(0.95); }
+            100% { transform: translateX(-50%) translateY(0) scale(1); }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <video id="bgVideo" autoplay loop playsinline>
+        <source src="sorry.mp4" type="video/mp4">
+    </video>
+
+    <div class="container">
+
+        <img
+            src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExY3g0eDg4NnVhYmRqbnp3dXhpeWs4dXM0dTQxdG9taDFpcHh4dzk1MiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/qQdL532ZANbjy/giphy.gif">
+
+        <h2>SORRY PIYUSH BHAIYA :(</h2>
+
+        <button onclick="continuePage()">Please Read :(</button>
+
+        <button onclick="downloadNotes()">Download Notes</button>
+
+        <div id="audioPrompt" class="audioPrompt">Tap to play sound</div>
+
+    </div>
+
+    <div id="popup" class="popup">
+        click please read first to get the notes hehe :)
+    </div>
+
+    <script>
+
+        const bgVideo = document.getElementById("bgVideo")
+        const audioPrompt = document.getElementById("audioPrompt")
+        let continued = false
+        let boopAudioCtx
+
+        function tryPlayBgVideo() {
+            if (!bgVideo) return
+            const p = bgVideo.play()
+            if (p && p.catch) {
+                p.catch(() => {
+                    if (audioPrompt) {
+                        audioPrompt.classList.add("show")
+                    }
+                })
+            }
+        }
+
+        tryPlayBgVideo()
+        if (audioPrompt) {
+            audioPrompt.addEventListener("click", () => {
+                tryPlayBgVideo()
+                audioPrompt.classList.remove("show")
+            })
+        }
+        window.addEventListener("pointerdown", tryPlayBgVideo, { once: true })
+
+        function playBoopSfx() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext
+                if (!AudioCtx) return
+                boopAudioCtx = boopAudioCtx || new AudioCtx()
+
+                const now = boopAudioCtx.currentTime
+                const osc = boopAudioCtx.createOscillator()
+                const gain = boopAudioCtx.createGain()
+
+                osc.type = "sine"
+                osc.frequency.setValueAtTime(520, now)
+                osc.frequency.exponentialRampToValueAtTime(320, now + 0.16)
+
+                gain.gain.setValueAtTime(0.001, now)
+                gain.gain.exponentialRampToValueAtTime(0.35, now + 0.02)
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2)
+
+                osc.connect(gain).connect(boopAudioCtx.destination)
+                osc.start(now)
+                osc.stop(now + 0.22)
+            } catch (e) {
+                // Ignore audio errors
+            }
+        }
+
+        function continuePage() {
+            continued = true
+            window.location.href = "letter.html"
+        }
+
+        function downloadNotes() {
+
+            if (!continued) {
+                playBoopSfx()
+
+                let p = document.getElementById("popup")
+
+                p.classList.add("show")
+
+                setTimeout(() => {
+                    p.classList.remove("show")
+                }, 2000)
+
+            } else {
+                window.location.href = "notes.html"
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
